@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Ajuda nos Estudos - Ensino Médio</title>
+<style>
+  :root {
+    /* TONS VIBRANTES SUAVIZADOS */
+    --rosa: #ff6fb1;
+    --lilas: #9c7af0;
+    --azul: #4ea8ff;
+
+    --accent-1: linear-gradient(135deg, var(--azul), var(--lilas), var(--rosa));
+    --accent-hover: linear-gradient(135deg, var(--rosa), var(--lilas));
+    --accent-active: linear-gradient(135deg, var(--lilas), var(--azul));
+
+    --bg-top: #f9f8ff;
+    --bg-bottom: #fff9fb;
+    --card: #ffffff;
+    --muted: #555;
+    --shadow: 0 8px 24px rgba(80, 80, 120, 0.1);
+  }
+
+  * {
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+  }
+
+  body {
+    margin: 0;
+    font-family: "Poppins", Arial, sans-serif;
+    background: linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
+    color: #222;
+  }
+
+  main.wrap {
+    max-width: 980px;
+    margin: 40px auto;
+    padding: 20px;
+    animation: fadeIn 0.6s ease;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  header {
+    background: var(--accent-1);
+    border-radius: 16px;
+    padding: 26px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: var(--shadow);
+  }
+
+  header h1 {
+    margin: 0;
+    font-size: 1.6rem;
+  }
+
+  header .meta {
+    color: #f0f0f0;
+    font-size: 0.95rem;
+    margin-top: 4px;
+  }
+
+  .card {
+    background: var(--card);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    padding: 22px;
+    margin-top: 22px;
+    animation: fadeSlide 0.5s ease;
+  }
+
+  @keyframes fadeSlide {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  label {
+    font-weight: 600;
+    margin-top: 10px;
+    display: block;
+  }
+
+  select,
+  button,
+  input,
+  textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    font-size: 1rem;
+    background: #fff;
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 70px;
+  }
+
+  /* BOTÕES */
+  button.primary {
+    background: var(--accent-1);
+    border: none;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-weight: 700;
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  button.primary:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+  }
+
+  button.primary:active {
+    background: var(--accent-active);
+    transform: scale(0.98);
+  }
+
+  button.ghost {
+    background: transparent;
+    border: 2px solid var(--lilas);
+    padding: 10px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    color: var(--lilas);
+    font-weight: 600;
+  }
+
+  button.ghost:hover {
+    background: var(--lilas);
+    color: #fff;
+    transform: translateY(-1px);
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+  }
+
+  .item {
+    background: linear-gradient(180deg, #fff, #f6f4ff);
+    padding: 14px;
+    border-radius: 14px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    color: #333;
+    transition: all 0.25s ease;
+  }
+
+  .item:hover {
+    transform: translateY(-4px);
+    background: linear-gradient(180deg, #f7faff, #f4f2ff);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+  }
+
+  .item.completed {
+    background: linear-gradient(135deg, var(--azul), var(--lilas));
+    color: #fff;
+    box-shadow: 0 0 10px rgba(100, 100, 255, 0.3);
+  }
+
+  .progress {
+    height: 12px;
+    background: #eaeaea;
+    border-radius: 12px;
+    overflow: hidden;
+    margin: 14px 0;
+  }
+
+  .progress > div {
+    height: 100%;
+    background: linear-gradient(90deg, var(--rosa), var(--lilas), var(--azul));
+    width: 0;
+    transition: width 0.4s ease;
+  }
+
+  .step {
+    opacity: 0;
+    transform: translateY(8px);
+    display: none;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+
+  .step.active {
+    opacity: 1;
+    transform: translateY(0);
+    display: block;
+  }
+
+  @media (max-width: 640px) {
+    main.wrap {
+      padding: 12px;
+    }
+    header {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div>
+        <h1>Está com dificuldades nos estudos?</h1>
+        <div class="meta">Monte seu plano de estudos ideal e aprenda de forma leve e colorida!</div>
+      </div>
+      <button id="btn-reset" class="ghost">Resetar progresso</button>
+    </header>
+
+    <!-- ETAPA 1 -->
+    <section id="step-form" class="card step active">
+      <label for="serie">Em que ano/série você está?</label>
+      <select id="serie">
+        <option value="">Selecione...</option>
+        <optgroup label="Ensino Médio">
+          <option value="1medio">1º ano do Ensino Médio</option>
+          <option value="2medio">2º ano do Ensino Médio</option>
+          <option value="3medio">3º ano do Ensino Médio</option>
+        </optgroup>
+      </select>
+
+      <label for="periodo">Qual período você estuda?</label>
+      <select id="periodo">
+        <option value="">Selecione...</option>
+        <option value="manha">Manhã</option>
+        <option value="tarde">Tarde</option>
+        <option value="noite">Noite</option>
+        <option value="integral">Integral</option>
+      </select>
+
+      <label>Selecione as matérias (da mais difícil para a mais fácil):</label>
+      <div id="selecaoDificuldades" class="cards"></div>
+      <small class="meta">Clique nas matérias para adicioná-las à lista de prioridades.</small>
+
+      <div style="display:flex;gap:10px;margin-top:16px;">
+        <button id="btn-start" class="primary">Ver matérias</button>
+        <button id="btn-sample" class="ghost">Exemplo rápido</button>
+      </div>
+    </section>
+
+    <!-- ETAPA 2 -->
+    <section id="step-materias" class="card step">
+      <h2>Matérias para estudar</h2>
+      <p class="meta">As matérias mais difíceis aparecem primeiro e têm conteúdo extra.</p>
+      <div id="listaMaterias" class="cards"></div>
+      <div class="controls"><button id="btn-back-form" class="ghost">Voltar</button></div>
+    </section>
+
+    <!-- ETAPA 3 -->
+    <section id="step-assuntos" class="card step">
+      <h2>Progresso em <span id="materia-title"></span></h2>
+      <div class="progress"><div id="barra-progresso"></div></div>
+      <div id="assuntos-list" class="cards"></div>
+      <div class="controls"><button id="btn-back-materias" class="ghost">Voltar</button></div>
+    </section>
+
+    <!-- ETAPA 4 -->
+    <section id="step-preferencia" class="card step">
+      <h2>Como você quer aprender <span id="assunto-title"></span>?</h2>
+      <div class="cards">
+        <div class="item" id="opt-texto">Textos explicativos</div>
+        <div class="item" id="opt-exercicio">Exercícios e resoluções</div>
+        <div class="item" id="opt-video">Videoaula</div>
+      </div>
+      <div class="controls"><button id="btn-back-assuntos" class="ghost">Voltar</button></div>
+    </section>
+
+    <!-- ETAPA 5 -->
+    <section id="step-conteudo" class="card step">
+      <div id="conteudo-area"></div>
+      <div class="controls" style="margin-top:18px;">
+        <button id="btn-back-preferencia" class="ghost">Voltar</button>
+        <button id="btn-marcar-concluido" class="primary">Marcar como concluído</button>
+      </div>
+    </section>
+  </main>
+
+<script>
+const materiasBase=['Matemática','Português','Física','Química','Biologia','História','Geografia','Redação','Filosofia','Sociologia'];
+const assuntosBase={
+  'Matemática':['Funções','Equações','Trigonometria','Probabilidade','Geometria Analítica','Logaritmos'],
+  'Português':['Interpretação de texto','Figuras de linguagem','Concordância','Regência','Ortografia'],
+  'Física':['Leis de Newton','Energia','Ondas','Eletromagnetismo'],
+  'Química':['Tabela periódica','Reações químicas','Funções orgânicas','Eletroquímica'],
+  'Biologia':['Genética','Ecologia','Citologia','Evolução'],
+  'História':['Brasil Colônia','Era Vargas','Guerra Fria'],
+  'Geografia':['Globalização','Aquecimento global','Geopolítica'],
+  'Redação':['Estrutura dissertativa','Argumentação','Coesão textual'],
+  'Filosofia':['Ética e moral','Racionalismo','Sofistas'],
+  'Sociologia':['Cultura e sociedade','Movimentos sociais','Globalização']
+};
+const explicacoes={'Funções':'<p>Funções descrevem relações entre variáveis e são essenciais em física, economia e estatística.</p>'};
+
+let state={serie:null,periodo:null,dificuldades:[],materia:null,assunto:null};
+let progresso=JSON.parse(localStorage.getItem('progresso_v1')||'{}');
+function saveProgresso(){localStorage.setItem('progresso_v1',JSON.stringify(progresso));}
+
+function showStep(id){
+  document.querySelectorAll('.step').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+const selecaoContainer=document.getElementById('selecaoDificuldades');
+materiasBase.forEach(m=>{
+  const d=document.createElement('div');
+  d.className='item';
+  d.textContent=m;
+  d.onclick=()=>toggleDificuldade(d,m);
+  selecaoContainer.appendChild(d);
+});
+function toggleDificuldade(div,m){
+  const idx=state.dificuldades.indexOf(m);
+  if(idx===-1){
+    state.dificuldades.push(m);
+    div.classList.add('completed');
+    div.innerHTML=`${m}<br><small>${state.dificuldades.length}ª mais difícil</small>`;
+  }else{
+    state.dificuldades.splice(idx,1);
+    div.classList.remove('completed');
+    div.textContent=m;
+  }
+}
+
+document.getElementById('btn-start').onclick=()=>{
+  if(!document.getElementById('serie').value)return alert('Escolha a série.');
+  if(state.dificuldades.length===0)return alert('Selecione pelo menos uma matéria.');
+  state.serie=document.getElementById('serie').value;
+  state.periodo=document.getElementById('periodo').value;
+  mostrarMaterias();
+};
+document.getElementById('btn-sample').onclick=()=>{
+  document.getElementById('serie').value='1medio';
+  ['Matemática','Física','Química'].forEach(m=>{
+    const el=[...selecaoContainer.children].find(e=>e.textContent.includes(m));
+    if(el&&!el.classList.contains('completed'))el.click();
+  });
+  document.getElementById('btn-start').click();
+};
+document.getElementById('btn-reset').onclick=()=>{
+  if(confirm('Apagar progresso salvo?')){progresso={};saveProgresso();location.reload();}
+};
+
+function mostrarMaterias(){
+  const lista=document.getElementById('listaMaterias');
+  lista.innerHTML='';
+  const ordenadas=[...materiasBase].sort((a,b)=>{
+    const ia=state.dificuldades.indexOf(a),ib=state.dificuldades.indexOf(b);
+    return(ia===-1?99:ia)-(ib===-1?99:ib);
+  });
+  ordenadas.forEach(m=>{
+    const div=document.createElement('div');
+    div.className='item';
+    if(state.dificuldades.includes(m))div.style.background='linear-gradient(135deg,#a4c8ff,#d6a4ff)';
+    div.innerHTML=`<strong>${m}</strong><div style="font-size:.9rem;color:#333">${state.dificuldades.includes(m)?'Conteúdo extra disponível':'Clique para estudar'}</div>`;
+    div.onclick=()=>abrirAssuntos(m);
+    lista.appendChild(div);
+  });
+  showStep('step-materias');
+}
+
+function abrirAssuntos(m){
+  state.materia=m;
+  progresso[state.serie]=progresso[state.serie]||{};
+  progresso[state.serie][m]=progresso[state.serie][m]||{};
+  document.getElementById('materia-title').textContent=m;
+  atualizarAssuntos();
+  showStep('step-assuntos');
+}
+
+function atualizarAssuntos(){
+  const lista=document.getElementById('assuntos-list');
+  lista.innerHTML='';
+  let assuntos=[...assuntosBase[state.materia]];
+  if(state.dificuldades.includes(state.materia))assuntos.push('Revisão aprofundada','Exercícios avançados');
+  const feitos=Object.values(progresso[state.serie][state.materia]).filter(v=>v).length;
+  const pct=Math.round(100*feitos/assuntos.length);
+  document.getElementById('barra-progresso').style.width=pct+'%';
+  assuntos.forEach(a=>{
+    const div=document.createElement('div');
+    div.className='item';
+    if(progresso[state.serie][state.materia][a])div.classList.add('completed');
+    div.textContent=a;
+    div.onclick=()=>escolherAssunto(a);
+    lista.appendChild(div);
+  });
+}
+function escolherAssunto(a){
+  state.assunto=a;
+  document.getElementById('assunto-title').textContent=a;
+  showStep('step-preferencia');
+}
+document.getElementById('opt-texto').onclick=()=>abrirConteudo('texto');
+document.getElementById('opt-exercicio').onclick=()=>abrirConteudo('exercicio');
+document.getElementById('opt-video').onclick=()=>abrirConteudo('video');
+
+function abrirConteudo(tipo){
+  const area=document.getElementById('conteudo-area');
+  let html=`<h2>${state.materia} — ${state.assunto}</h2>`;
+  if(tipo==='texto')html+=explicacoes[state.assunto]||'<p>Conteúdo explicativo detalhado com exemplos.</p>';
+  else if(tipo==='exercicio')html+='<p>Resolva os exercícios e confira as respostas.</p>';
+  else html+='<p>Assista a esta videoaula:</p><iframe width="100%" height="315" src="https://www.youtube.com/embed/dQw4w9WgXcQ" allowfullscreen></iframe>';
+  progresso[state.serie][state.materia][state.assunto]=true;saveProgresso();
+  area.innerHTML=html;
+  showStep('step-conteudo');
+}
+document.getElementById('btn-marcar-concluido').onclick=()=>{
+  progresso[state.serie][state.materia][state.assunto]=true;saveProgresso();
+  alert('+10 XP!');
+  atualizarAssuntos();showStep('step-assuntos');
+};
+document.getElementById('btn-back-form').onclick=()=>showStep('step-form');
+document.getElementById('btn-back-materias').onclick=()=>showStep('step-materias');
+document.getElementById('btn-back-assuntos').onclick=()=>showStep('step-assuntos');
+document.getElementById('btn-back-preferencia').onclick=()=>showStep('step-preferencia');
+</script>
+</body
